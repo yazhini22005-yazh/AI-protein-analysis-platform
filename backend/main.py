@@ -1,0 +1,28 @@
+
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+app = FastAPI(
+    title="AI Protein Prediction API",
+    description="Protein Structure Property Estimation",
+    version="1.0.0"
+)
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["http://localhost:5173"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+@app.get("/")
+def home():
+    return {
+        "message": "AI Protein Prediction API is running!",
+        "status": "success"
+    }
+
+@app.get("/health")
+def health():
+    return {"status": "healthy"}
